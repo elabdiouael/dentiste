@@ -1,5 +1,5 @@
-# Project: dentists-main
-_llm_extractor v3.0 · 2026-12-15 15:25 · 44 files · ~13,988 tokens_
+# Project: dentiste
+_llm_extractor v3.0 · 2026-12-15 14:38 · 44 files · ~13,986 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
@@ -18,7 +18,7 @@ User, Session, ActivityLog, Patient, PatientNote, Appointment, Service, GalleryC
 
 ## Structure
 ```
-dentists-main/
+dentiste/
   .github/workflows/ (1 files omitted)
   prisma/
     migrations/ (2 files omitted)
