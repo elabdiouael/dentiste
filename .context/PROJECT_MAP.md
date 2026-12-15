@@ -1,11 +1,11 @@
 # Project: dentiste
-_llm_extractor v3.0 · 2026-12-15 14:38 · 44 files · ~13,986 tokens_
+_llm_extractor v3.0 · 2026-12-15 15:01 · 45 files · ~14,718 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Tailwind, Prisma, TypeScript, Zod
-**Files:** tsx 72, ts 46, md 3, js 3, json 2, bash 1, yaml 1, prisma 1, toml 1, sql 1, css 1
+**Files:** tsx 99, ts 46, css 31, md 4, js 3, json 2, bash 1, yaml 1, prisma 1, toml 1, sql 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`prisma generate && node scripts/db-migrate.mjs && next build` | build:local=`prisma generate && next build` | start=`next start` | lint=`eslint` | typecheck=`tsc --noEmit` | postinstall=`prisma generate` | db:migrate=`prisma migrate dev` | db:deploy=`node scripts/db-migrate.mjs` | db:seed=`tsx prisma/seed.ts` | db:studio=`prisma studio` · deps: @prisma/client@6.19.3, @vercel/blob@2.9.0, bcryptjs@3.0.3, clsx@2.1.1, date-fns@4.4.0, date-fns-tz@3.2.0, lucide-react@1.91.0, next@16.5.1, react@19.3.1, react-dom@19.3.1, server-only@0.0.1, tailwind-merge@3.7.3, zod@4.6.7 · devDeps: @tailwindcss/turbopack, @types/bcryptjs, @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, prisma, tailwindcss, tsx, typescript
 
@@ -84,6 +84,21 @@ dentiste/
         services-grid.tsx [sig]
         services-marquee.tsx [sig]
         … +22 files omitted
+      ui/
+        animations/ (7 files omitted)
+        backgrounds/ (6 files omitted)
+        badges/ (2 files omitted)
+        buttons/ (6 files omitted)
+        cards/
+          mini-service-card.tsx [sig]
+          service-card.tsx [sig]
+          … +20 files omitted
+        cursor/ (2 files omitted)
+        interactive-background/ (2 files omitted)
+        media/ (2 files omitted)
+        navigation/ (6 files omitted)
+        typography/ (2 files omitted)
+        README.md
     lib/
       actions/
         admin/
@@ -106,8 +121,6 @@ dentiste/
       setup/
         status.ts [sig]
         defaults.ts [omitted]
-      content.ts [sig]
-      cx.ts
       db-url.mjs [sig]
       db.ts
       fonts.ts
@@ -119,9 +132,7 @@ dentiste/
       time.ts [sig]
       upload.ts [sig]
       utils.ts [sig]
-      activity.ts [omitted]
-      admin-data.ts [omitted]
-      availability.ts [omitted]
+      … +5 files omitted
     proxy.ts [omitted]
   README.md
   eslint.config.mjs
@@ -613,9 +624,11 @@ import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { PageHero } from "@/components/site/page-hero";
 import { ServicesGrid } from "@/components/site/services-grid";
-import { SectionHeading } from "@/components/site/section-heading";
+import { SectionHeading } from "@/components/ui/typography/section-heading";
 import { ProcessSteps } from "@/components/site/process-steps";
 import { CtaBand } from "@/components/site/cta-band";
+import { NoiseOverlay } from "@/components/ui/backgrounds/noise-overlay";
+import { InteractiveBackground } from "@/components/ui/interactive-background/interactive-background";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services">): Promise<Metadata> { … }
 
@@ -633,14 +646,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CalendarCheck, Clock, Phone } from "lucide-react";
+import { ArrowLeft, CalendarCheck, Clock, Phone } from "lucide-react";
 import { getGallery, getServices, getSettings } from "@/lib/content";
 import { DEFAULT_SERVICES } from "@/lib/setup/defaults";
 import { getDictionary, hasLocale, locales, pick } from "@/lib/i18n";
 import { telHref } from "@/lib/utils";
 import { ServiceIcon } from "@/components/site/icons";
-import { Reveal } from "@/components/site/reveal";
+import { Reveal } from "@/components/ui/animations/reveal";
 import { CtaBand } from "@/components/site/cta-band";
+import { SplitText } from "@/components/ui/animations/split-text";
+import { AuroraBackground } from "@/components/ui/backgrounds/aurora-background";
+import { InteractiveBackground } from "@/components/ui/interactive-background/interactive-background";
+import { Button } from "@/components/ui/buttons/button";
+import { SpotlightCard } from "@/components/ui/cards/spotlight-card";
+import { MiniServiceCard } from "@/components/ui/cards/mini-service-card";
 
 export async function generateStaticParams() { … }
 
@@ -749,13 +768,10 @@ export function AuthShell({
 
 ### src/components/site/services-grid.tsx · signatures only
 ```tsx
-import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
 import { getServices } from "@/lib/content";
 import { getDictionary, pick, type Locale } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
-import { ServiceIcon } from "./icons";
-import { Reveal } from "./reveal";
+import { Reveal } from "@/components/ui/animations/reveal";
+import { ServiceCard } from "@/components/ui/cards/service-card";
 
 export async function ServicesGrid({ locale, limit }: { locale: Locale; limit?: number }) { … }
 ```
@@ -764,77 +780,86 @@ export async function ServicesGrid({ locale, limit }: { locale: Locale; limit?: 
 ```tsx
 import { getServices } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
+import { Marquee } from "@/components/ui/animations/marquee";
 import { ServiceIcon } from "./icons";
 
 export async function ServicesMarquee({ locale }: { locale: Locale }) { … }
 ```
 
-### src/lib/content.ts · signatures only
-```ts
-import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
-import type { GalleryCase, OpeningHour, Review, Service, Settings } from "@prisma/client";
-import { db } from "@/lib/db";
-import { databaseUrls } from "@/lib/db-url.mjs";
-import { DEFAULT_GALLERY, DEFAULT_REVIEWS, DEFAULT_SERVICES, DEFAULT_SETTINGS } from "@/lib/setup/defaults";
+### src/components/ui/README.md
+```md
+# Design library — `src/components/ui`
 
-export const TAGS = {
-  settings: "settings",
-  services: "services",
-  gallery: "gallery",
-  reviews: "reviews",
-  schedule: "schedule",
-} as const;
+Every visual element lives in **its own folder entry: one `.tsx` + one `.module.css`**.
+To change how something looks or moves, open only its `.module.css`.
 
-const EPOCH = new Date(0);
+| Folder | Elements |
+| --- | --- |
+| `animations/` | `reveal` (scroll / load entrance), `split-text` (word-by-word titles), `marquee` (infinite loop), `pointer-effects` (global engine, see below) |
+| `backgrounds/` | `aurora-background` (drifting colour blobs), `grid-background`, `noise-overlay` |
+| `interactive-background/` | `interactive-background` — dot grid that lights up around the cursor (drifts by itself on phones) |
+| `cursor/` | `cursor-follower` — ring that trails the mouse and changes shape on links / images / text fields (desktop only) |
+| `buttons/` | `button` (CTA: colour wipe, light sweep, arrow swap, magnetic), `icon-button` (circle → square + brand fill), `menu-toggle` (burger → ✕) |
+| `badges/` | `eyebrow` (pill with pulsing dot + sheen) |
+| `cards/` | `spotlight-card` (base surface: cursor glow, lit border, 3D tilt), `service-card`, `highlight-card`, `step-card`, `review-card`, `pillar-card`, `check-card`, `gallery-card`, `floating-chip`, `info-row`, `mini-service-card` |
+| `media/` | `parallax-image` (scroll parallax + 3D tilt + glare) |
+| `navigation/` | `nav-link` (text roll + pill), `footer-link` (arrow slide), `mobile-menu` (circular reveal + cascade) |
+| `typography/` | `section-heading` |
 
-async function attempt<T>(label: string, query: () => Promise<T>): Promise<T | null> { … }
+## How hover effects work
 
-async function installed() { … }
+`animations/pointer-effects.tsx` is mounted once in `app/[lang]/layout.tsx`. It listens to the mouse
+and writes CSS variables on elements that opt in with a data attribute, so components stay server components:
 
-const DEFAULT_SETTINGS_ROW: Settings = {
-  id: 1,
-  clinicName: "Cabinet Dentaire Dr. Akram Lefrarni",
-  doctorName: "Dr. Akram Lefrarni",
-  phone: "05 36 68 89 39",
-  whatsapp: null,
-  email: null,
-  instagram: "dr.akramlefrarni",
-  facebook: null,
-  ...DEFAULT_SETTINGS,
-  announcementFr: null,
-  announcementAr: null,
-  announcementEn: null,
-  slotMinutes: 30,
-  minNoticeHours: 2,
-  maxDaysAhead: 45,
-  slotCapacity: 1,
-  bookingEnabled: true,
-  updatedAt: EPOCH,
-};
+- `data-spotlight` → `--mx` / `--my` (cursor position inside the element)
+- `data-tilt="8"` → `--rx` / `--ry` (3D tilt, max degrees)
+- `data-magnetic="0.3"` → `--tx` / `--ty` (element leans toward the cursor)
+- `data-cursor="view"` → the cursor follower becomes a big “+” disc
 
-const DEFAULT_SERVICE_ROWS: Service[] = DEFAULT_SERVICES.map((s, i) => ( … ));
+## Rules
 
-export async function getSettings() { … }
-export type SiteSettings = Awaited<ReturnType<typeof getSettings>>;
-
-export async function getServices() { … }
-export type PublicService = Awaited<ReturnType<typeof getServices>>[number];
-
-type PublicCase = GalleryCase & { service: Pick<Service, "slug" | "nameFr" | "nameAr" | "nameEn"> | null };
-
-export async function getGallery(): Promise<PublicCase[]> { … }
-
-export async function getReviews(): Promise<Review[]> { … }
-
-export async function getOpeningHours(): Promise<OpeningHour[]> { … }
+- Design tokens (colours, shadows, radii, easings `--ease-out-expo`, `--ease-spring`) come from `app/globals.css` (`@theme static`).
+- Module CSS is wrapped in `@layer components`, so Tailwind classes passed through `className` always win.
+- Hover-only effects sit in `@media (hover: hover)`; touch screens get `:active` press feedback and
+  scroll-driven animations instead. `prefers-reduced-motion` is respected everywhere.
+- Animate only `transform`/`translate`/`scale`/`rotate`, `opacity`, `clip-path`, colours — never layout properties.
 ```
 
-### src/lib/cx.ts
-```ts
-import { clsx, type ClassValue } from "clsx";
+### src/components/ui/cards/mini-service-card.tsx · signatures only
+```tsx
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { ServiceIcon } from "@/components/site/icons";
+import styles from "./mini-service-card.module.css";
 
-export const cx = (...inputs: ClassValue[]) => clsx(inputs);
+export function MiniServiceCard({ href, icon, title }: { href: string; icon: string; title: string }) { … }
+```
+
+### src/components/ui/cards/service-card.tsx · signatures only
+```tsx
+import { ArrowUpRight, Clock } from "lucide-react";
+import { ServiceIcon } from "@/components/site/icons";
+import { cx } from "@/lib/cx";
+import { SpotlightCard } from "./spotlight-card";
+import styles from "./service-card.module.css";
+
+export function ServiceCard({
+  href,
+  icon,
+  title,
+  summary,
+  duration,
+  index,
+  featured = false,
+}: {
+  href: string;
+  icon: string;
+  title: string;
+  summary: string;
+  duration: string;
+  index: number;
+  featured?: boolean;
+}) { … }
 ```
 
 ### src/lib/db-url.mjs · signatures only
@@ -1473,4 +1498,4 @@ export async function dbHealth(): Promise<DbHealth> { … }
 export const setupKeyRequired = () => Boolean(process.env.SETUP_KEY);
 ```
 ## Not included
-- omitted (budget): 88 files — see `[omitted]` in Structure
+- omitted (budget): 145 files — see `[omitted]` in Structure
