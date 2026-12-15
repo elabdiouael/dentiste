@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { getOpeningHours, getSettings } from "@/lib/content";
 import { getDictionary, pick, type Locale } from "@/lib/i18n";
@@ -7,6 +6,10 @@ import { telHref, whatsappLink } from "@/lib/utils";
 import { HoursList } from "./hours-list";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
 import { CopyrightYear } from "./copyright-year";
+import { IconButton } from "@/components/ui/buttons/icon-button";
+import { FooterLink } from "@/components/ui/navigation/footer-link";
+import { AuroraBackground } from "@/components/ui/backgrounds/aurora-background";
+import { NoiseOverlay } from "@/components/ui/backgrounds/noise-overlay";
 
 export async function Footer({ locale }: { locale: Locale }) {
   const [settings, hours] = await Promise.all([getSettings(), getOpeningHours()]);
@@ -21,29 +24,30 @@ export async function Footer({ locale }: { locale: Locale }) {
     { href: `/${locale}/booking`, label: t.nav.book },
   ];
   return (
-    <footer className="relative overflow-hidden bg-ink pb-28 text-white lg:pb-10">
-      <div className="pointer-events-none absolute -top-40 start-1/2 h-80 w-[60rem] -translate-x-1/2 bg-radial-[closest-side] from-brand-500/20 from-25% to-transparent rtl:translate-x-1/2" />
+    <footer className="relative isolate overflow-hidden bg-ink pb-28 text-white lg:pb-10">
+      <AuroraBackground tone="dark" />
+      <NoiseOverlay />
       <div className="container-x relative grid gap-12 pt-20 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <div className="inline-flex rounded-3xl bg-white p-4">
+          <div className="inline-flex rounded-3xl bg-white p-4 transition duration-500 hover:-rotate-2 hover:scale-105">
             <Image src="/images/logo.png" alt={settings.clinicName} width={180} height={100} sizes="110px" className="h-14 w-auto" />
           </div>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">{t.footer.tagline}</p>
           <div className="mt-6 flex gap-2">
             {settings.instagram && (
-              <a href={`https://www.instagram.com/${settings.instagram}/`} target="_blank" rel="noopener" className="flex size-10 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20" aria-label="Instagram">
-                <InstagramIcon className="size-4" />
-              </a>
+              <IconButton href={`https://www.instagram.com/${settings.instagram}/`} target="_blank" rel="noopener" label="Instagram" tone="dark" brand="#e1306c">
+                <InstagramIcon />
+              </IconButton>
             )}
             {settings.facebook && (
-              <a href={settings.facebook} target="_blank" rel="noopener" className="flex size-10 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20" aria-label="Facebook">
-                <FacebookIcon className="size-4" />
-              </a>
+              <IconButton href={settings.facebook} target="_blank" rel="noopener" label="Facebook" tone="dark" brand="#1877f2">
+                <FacebookIcon />
+              </IconButton>
             )}
             {settings.whatsapp && (
-              <a href={whatsappLink(settings.whatsapp)} target="_blank" rel="noopener" className="flex size-10 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20" aria-label="WhatsApp">
-                <WhatsAppIcon className="size-4" />
-              </a>
+              <IconButton href={whatsappLink(settings.whatsapp)} target="_blank" rel="noopener" label="WhatsApp" tone="dark" brand="#25d366">
+                <WhatsAppIcon />
+              </IconButton>
             )}
           </div>
         </div>
@@ -53,9 +57,7 @@ export async function Footer({ locale }: { locale: Locale }) {
           <ul className="mt-5 space-y-2.5 text-sm">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-white/70 transition hover:text-white">
-                  {l.label}
-                </Link>
+                <FooterLink href={l.href}>{l.label}</FooterLink>
               </li>
             ))}
           </ul>
@@ -70,7 +72,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             </li>
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-brand-400" />
-              <a href={telHref(settings.phone)} className="hover:text-white" dir="ltr">{settings.phone}</a>
+              <a href={telHref(settings.phone)} className="transition hover:text-white" dir="ltr">{settings.phone}</a>
             </li>
             {settings.email && (
               <li className="flex gap-3">
@@ -94,8 +96,8 @@ export async function Footer({ locale }: { locale: Locale }) {
           © <CopyrightYear /> {settings.clinicName}. {t.footer.rights}
         </p>
         <div className="flex gap-5">
-          <Link href={`/${locale}/privacy`} className="hover:text-white">{t.footer.privacy}</Link>
-          <Link href="/admin" className="hover:text-white" prefetch={false}>{t.footer.staff}</Link>
+          <FooterLink href={`/${locale}/privacy`}>{t.footer.privacy}</FooterLink>
+          <FooterLink href="/admin" prefetch={false}>{t.footer.staff}</FooterLink>
         </div>
       </div>
     </footer>

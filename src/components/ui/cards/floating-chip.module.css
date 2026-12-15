@@ -1,0 +1,79 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+    border-radius: 1.1rem;
+    box-shadow: var(--shadow-lift);
+    translate: var(--tx, 0) var(--ty, 0);
+    transition: scale 0.5s var(--ease-spring), box-shadow 0.4s, background-color 0.3s, translate 0.3s var(--ease-out-expo);
+  }
+  :global([dir="rtl"]) .chip {
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  }
+  .glass {
+    background: rgb(255 255 255 / 0.85);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    backdrop-filter: blur(16px) saturate(1.6);
+    color: var(--color-ink);
+  }
+  .dark {
+    background: var(--color-ink);
+    color: white;
+  }
+  .float {
+    animation: bob 6s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-1deg); }
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    transition: rotate 0.5s var(--ease-spring), border-radius 0.5s var(--ease-out-expo), background-color 0.3s, color 0.3s;
+  }
+  .icon :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .brand .icon { background: var(--color-brand-50); color: var(--color-brand-600); }
+  .accent .icon { background: var(--color-accent-50); color: var(--color-accent-500); }
+  .dark .icon { background: rgb(255 255 255 / 0.1); color: white; }
+  .label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    .chip:hover {
+      scale: 1.06;
+      box-shadow: 0 30px 50px -20px rgb(11 26 44 / 0.35);
+    }
+    .chip:hover .icon {
+      animation: wiggle 0.6s var(--ease-out-expo);
+      border-radius: 50%;
+    }
+    .brand:hover .icon { background: var(--color-brand-500); color: white; }
+    .accent:hover .icon { background: var(--color-accent-500); color: white; }
+    .dark:hover { background: var(--color-brand-600); }
+    .dark:hover .icon { background: rgb(255 255 255 / 0.2); }
+  }
+  .chip:active {
+    scale: 0.96;
+  }
+  @keyframes wiggle {
+    20% { rotate: -14deg; }
+    45% { rotate: 10deg; }
+    70% { rotate: -5deg; }
+  }
+}

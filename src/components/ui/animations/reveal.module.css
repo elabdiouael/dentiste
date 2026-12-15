@@ -1,0 +1,47 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Every effect animates FROM a hidden state to the element's natural state. */
+  @keyframes up {
+    from { opacity: 0; transform: translateY(var(--reveal-y, 28px)); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+  }
+  @keyframes scale {
+    from { opacity: 0; transform: scale(0.92) translateY(calc(var(--reveal-y, 28px) / 2)); }
+  }
+  @keyframes blur {
+    from { opacity: 0; filter: blur(10px); transform: translateY(calc(var(--reveal-y, 28px) / 2)); }
+  }
+  @keyframes left {
+    from { opacity: 0; transform: translateX(calc(var(--reveal-y, 28px) * -1.4)); }
+  }
+  @keyframes right {
+    from { opacity: 0; transform: translateX(calc(var(--reveal-y, 28px) * 1.4)); }
+  }
+
+  .up { --reveal-name: up; }
+  .fade { --reveal-name: fade; }
+  .scale { --reveal-name: scale; }
+  .blur { --reveal-name: blur; }
+  .left { --reveal-name: left; }
+  .right { --reveal-name: right; }
+  :global([dir="rtl"]) .left { --reveal-name: right; }
+  :global([dir="rtl"]) .right { --reveal-name: left; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .now {
+      animation: var(--reveal-name) 0.9s var(--ease-out-expo) both;
+      animation-delay: var(--reveal-delay, 0s);
+    }
+    @supports (animation-timeline: view()) {
+      .scroll {
+        animation: var(--reveal-name) linear both;
+        animation-timeline: view();
+        animation-range: entry var(--reveal-offset, 0%) entry calc(60% + var(--reveal-offset, 0%));
+      }
+    }
+  }
+}

@@ -6,7 +6,9 @@ import { PageHero } from "@/components/site/page-hero";
 import { ReviewsGrid } from "@/components/site/reviews";
 import { GoogleIcon, Stars } from "@/components/site/icons";
 import { CtaBand } from "@/components/site/cta-band";
-import { Reveal } from "@/components/site/reveal";
+import { Reveal } from "@/components/ui/animations/reveal";
+import { Button } from "@/components/ui/buttons/button";
+import { SpotlightCard } from "@/components/ui/cards/spotlight-card";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/reviews">): Promise<Metadata> {
   const { lang } = await params;
@@ -24,9 +26,9 @@ export default async function ReviewsPage({ params }: PageProps<"/[lang]/reviews
   return (
     <>
       <PageHero eyebrow={t.reviews.eyebrow} title={t.reviews.title} subtitle={t.reviews.subtitle}>
-        <Reveal delay={0.1}>
-          <div className="mt-10 inline-flex flex-wrap items-center gap-5 rounded-4xl bg-white p-5 pe-7 shadow-soft">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-mist">
+        <Reveal now delay={0.4} effect="scale" className="mt-10 inline-block">
+          <SpotlightCard tilt={6} className="group inline-flex flex-wrap items-center gap-5 p-5 pe-7">
+            <span className="flex size-14 items-center justify-center rounded-2xl bg-mist transition duration-700 group-hover:rotate-[360deg] group-hover:rounded-full">
               <GoogleIcon className="size-7" />
             </span>
             <div>
@@ -36,11 +38,11 @@ export default async function ReviewsPage({ params }: PageProps<"/[lang]/reviews
               <p className="text-sm text-ink/50">{reviews.length} · {t.reviews.source.GOOGLE}</p>
             </div>
             {settings.mapsUrl && (
-              <a href={settings.mapsUrl} target="_blank" rel="noopener" className="rounded-full bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-brand-600">
+              <Button href={settings.mapsUrl} target="_blank" rel="noopener" variant="dark" size="sm" arrow magnetic>
                 {t.reviews.leaveReview}
-              </a>
+              </Button>
             )}
-          </div>
+          </SpotlightCard>
         </Reveal>
       </PageHero>
       <section className="container-x pb-12">

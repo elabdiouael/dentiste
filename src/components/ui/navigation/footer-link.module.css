@@ -1,0 +1,44 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: rgb(255 255 255 / 0.7);
+    transition: color 0.3s;
+  }
+  .arrow {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--color-brand-400);
+    opacity: 0;
+    translate: -8px 0;
+    transition: opacity 0.3s, translate 0.45s var(--ease-out-expo);
+  }
+  :global([dir="rtl"]) .arrow {
+    scale: -1 1;
+    translate: 8px 0;
+  }
+  .label {
+    transition: translate 0.45s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .link:hover {
+      color: white;
+    }
+    .link:hover .arrow {
+      opacity: 1;
+      translate: 0 0;
+    }
+    .link:hover .label {
+      translate: 1.25rem 0;
+    }
+    :global([dir="rtl"]) .link:hover .label {
+      translate: -1.25rem 0;
+    }
+  }
+}

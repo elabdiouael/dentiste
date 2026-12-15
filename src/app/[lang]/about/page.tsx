@@ -6,7 +6,8 @@ import { PageHero } from "@/components/site/page-hero";
 import { AboutSection } from "@/components/site/about-section";
 import { VisitSection } from "@/components/site/visit-section";
 import { CtaBand } from "@/components/site/cta-band";
-import { Reveal } from "@/components/site/reveal";
+import { Reveal } from "@/components/ui/animations/reveal";
+import { ParallaxImage } from "@/components/ui/media/parallax-image";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
@@ -22,12 +23,19 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   return (
     <>
       <PageHero eyebrow={t.about.eyebrow} title={t.about.title} subtitle={t.about.p1}>
-        <Reveal delay={0.1}>
-          <div className="relative mt-12 aspect-[16/8] overflow-hidden rounded-5xl shadow-lift">
+        <Reveal now delay={0.4} effect="scale" y={40}>
+          <ParallaxImage
+            tilt={3}
+            className="mt-12 aspect-[4/3] rounded-5xl shadow-lift sm:aspect-[16/8]"
+            overlay={
+              <>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent" />
+                <p className="absolute start-6 bottom-5 text-base font-bold text-white sm:start-8 sm:bottom-6 sm:text-lg">{t.about.teamCaption}</p>
+              </>
+            }
+          >
             <Image src="/images/team.jpg" alt={t.about.teamCaption} fill priority sizes="100vw" className="object-cover object-[50%_35%]" />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent" />
-            <p className="absolute start-8 bottom-6 text-lg font-bold text-white">{t.about.teamCaption}</p>
-          </div>
+          </ParallaxImage>
         </Reveal>
       </PageHero>
       <section className="container-x py-16 sm:py-24">

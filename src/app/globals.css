@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-@theme {
+/* `static`: every token is emitted as a CSS variable so CSS Modules (components/ui) can use them. */
+@theme static {
   --font-sans: var(--font-manrope), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), var(--font-plex-arabic), ui-serif, Georgia, serif;
@@ -36,6 +37,10 @@
   --shadow-soft: 0 1px 2px rgb(11 26 44 / 0.04), 0 8px 24px -8px rgb(11 26 44 / 0.08);
   --shadow-lift: 0 2px 4px rgb(11 26 44 / 0.04), 0 24px 48px -16px rgb(11 26 44 / 0.18);
   --shadow-glow: 0 10px 40px -10px rgb(30 155 215 / 0.55);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-marquee-rev: marquee-rev 40s linear infinite;
@@ -150,7 +155,7 @@
   }
   /* Admin inputs */
   .field {
-    @apply block w-full rounded-xl border border-ink/10 bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_0_rgb(11_26_44/0.03)] transition outline-none placeholder:text-ink/35 focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10 disabled:bg-mist disabled:text-ink/50;
+    @apply block w-full rounded-xl border border-ink/10 bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_0_rgb(11_26_44/0.03)] transition duration-300 outline-none placeholder:text-ink/35 hover:border-ink/20 focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10 disabled:bg-mist disabled:text-ink/50;
   }
   .label {
     @apply mb-1.5 block text-[13px] font-semibold text-ink/80;
@@ -168,26 +173,19 @@
   }
 }
 
-/* ── Reveal (see components/site/reveal.tsx) — CSS only, never blocks rendering */
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(var(--reveal-y, 24px));
-  }
+/* ── Pointer coordinates written by components/ui/animations/pointer-effects.tsx.
+   Registered so they can also be animated (touch devices drift them with keyframes). */
+@property --mx {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .reveal-now {
-    animation: reveal-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--reveal-delay, 0s);
-  }
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
+@property --my {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 30%;
 }
+
 @keyframes pop {
   from {
     transform: scale(0);

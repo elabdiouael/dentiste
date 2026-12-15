@@ -22,8 +22,8 @@ export function LanguageSwitcher({ locale, className }: { locale: Locale; classN
             document.cookie = `NEXT_LOCALE=${l}; path=/; max-age=31536000; samesite=lax`;
           }}
           className={cx(
-            "flex h-8 min-w-8 items-center justify-center rounded-full px-2 transition",
-            l === locale ? "bg-ink text-white" : "text-ink/60 hover:text-ink",
+            "flex h-8 min-w-8 items-center justify-center rounded-full px-2 transition duration-300 active:scale-90",
+            l === locale ? "bg-ink text-white shadow-soft" : "text-ink/60 hover:scale-110 hover:bg-brand-50 hover:text-brand-700",
           )}
           aria-current={l === locale ? "true" : undefined}
         >

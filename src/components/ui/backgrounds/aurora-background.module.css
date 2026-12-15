@@ -1,0 +1,59 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .root {
+    --a: rgb(120 197 236 / 0.45);
+    --b: rgb(253 227 225 / 0.75);
+    --c: rgb(174 220 244 / 0.4);
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .dark {
+    --a: rgb(30 155 215 / 0.28);
+    --b: rgb(63 171 224 / 0.16);
+    --c: rgb(229 50 43 / 0.08);
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .a {
+    top: -18%;
+    inset-inline-start: -14%;
+    width: min(42rem, 90vw);
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, var(--a), transparent);
+    animation: drift-a 22s var(--ease-smooth) infinite alternate;
+  }
+  .b {
+    top: 25%;
+    inset-inline-end: -16%;
+    width: min(34rem, 80vw);
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, var(--b), transparent);
+    animation: drift-b 26s var(--ease-smooth) infinite alternate;
+  }
+  .c {
+    bottom: -30%;
+    inset-inline-start: 30%;
+    width: min(30rem, 70vw);
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, var(--c), transparent);
+    animation: drift-c 30s var(--ease-smooth) infinite alternate;
+  }
+
+  @keyframes drift-a {
+    to { transform: translate(18%, 12%) scale(1.15); }
+  }
+  @keyframes drift-b {
+    to { transform: translate(-20%, -10%) scale(0.9); }
+  }
+  @keyframes drift-c {
+    to { transform: translate(-25%, -18%) scale(1.2); }
+  }
+}

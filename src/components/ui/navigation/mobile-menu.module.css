@@ -1,0 +1,114 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 7rem 1.5rem 2.5rem;
+    background: var(--color-sand);
+    clip-path: circle(0% at calc(100% - 2.6rem) 2.6rem);
+    visibility: hidden;
+    transition:
+      clip-path 0.7s var(--ease-out-expo),
+      visibility 0s linear 0.7s;
+  }
+  :global([dir="rtl"]) .overlay {
+    clip-path: circle(0% at 2.6rem 2.6rem);
+  }
+  .open,
+  :global([dir="rtl"]) .open {
+    clip-path: circle(150% at calc(100% - 2.6rem) 2.6rem);
+    visibility: visible;
+    transition: clip-path 0.8s var(--ease-out-expo), visibility 0s;
+  }
+  :global([dir="rtl"]) .open {
+    clip-path: circle(150% at 2.6rem 2.6rem);
+  }
+  .orb {
+    position: absolute;
+    bottom: -10rem;
+    inset-inline-start: -8rem;
+    z-index: -1;
+    width: 28rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(120 197 236 / 0.35), transparent);
+    pointer-events: none;
+  }
+  .nav {
+    display: flex;
+    flex-direction: column;
+  }
+  .link,
+  .footer {
+    opacity: 0;
+    translate: 0 24px;
+    transition: opacity 0.3s, translate 0.3s;
+  }
+  .open .link,
+  .open .footer {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.6s var(--ease-out-expo) calc(0.15s + var(--i) * 0.05s),
+      translate 0.7s var(--ease-out-expo) calc(0.15s + var(--i) * 0.05s),
+      color 0.3s;
+  }
+  .link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgb(11 26 44 / 0.06);
+    font-size: 1.875rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .link:active {
+    color: var(--color-brand-600);
+  }
+  .active {
+    color: var(--color-brand-600);
+  }
+  .num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--color-brand-400);
+  }
+  .label {
+    flex: 1;
+  }
+  .arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+    align-self: center;
+    color: rgb(11 26 44 / 0.25);
+    transition: rotate 0.4s var(--ease-spring), color 0.3s;
+  }
+  :global([dir="rtl"]) .arrow {
+    scale: -1 1;
+  }
+  .link:active .arrow,
+  .active .arrow {
+    rotate: 45deg;
+    color: var(--color-brand-500);
+  }
+  .footer {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  @media (min-width: 1024px) {
+    .overlay {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,98 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ring,
+  .dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .ring[data-visible],
+  .dot[data-visible] {
+    opacity: 1;
+  }
+
+  /* The shape is centred on the pointer; only its size / look changes per state. */
+  .shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    translate: -50% -50%;
+    border-radius: 999px;
+    border: 1.5px solid rgb(30 155 215 / 0.55);
+    background: rgb(30 155 215 / 0);
+    transition:
+      width 0.45s var(--ease-out-expo),
+      height 0.45s var(--ease-out-expo),
+      background-color 0.3s,
+      border-color 0.3s,
+      scale 0.25s var(--ease-spring),
+      opacity 0.3s;
+  }
+  .icon {
+    width: 22px;
+    height: 22px;
+    color: white;
+    scale: 0;
+    rotate: -90deg;
+    transition: scale 0.4s var(--ease-spring), rotate 0.4s var(--ease-out-expo);
+  }
+
+  .ring[data-state="link"] .shape {
+    width: 58px;
+    height: 58px;
+    border-color: rgb(30 155 215 / 0.25);
+    background: rgb(30 155 215 / 0.12);
+  }
+  .ring[data-state="view"] .shape {
+    width: 84px;
+    height: 84px;
+    border-color: transparent;
+    background: rgb(11 26 44 / 0.75);
+    backdrop-filter: blur(6px);
+  }
+  .ring[data-state="view"] .icon {
+    scale: 1;
+    rotate: 0deg;
+  }
+  .ring[data-state="text"] .shape,
+  .ring[data-state="hidden"] .shape {
+    opacity: 0;
+    scale: 0.4;
+  }
+  .ring[data-pressed] .shape {
+    scale: 0.8;
+  }
+
+  .dot::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    translate: -50% -50%;
+    border-radius: 999px;
+    background: var(--color-brand-500);
+    transition: scale 0.3s var(--ease-spring), opacity 0.2s;
+  }
+  .dot[data-state="link"]::before,
+  .dot[data-state="view"]::before,
+  .dot[data-state="text"]::before {
+    scale: 0;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .ring,
+    .dot {
+      display: none;
+    }
+  }
+}

@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { PageHero } from "@/components/site/page-hero";
 import { ServicesGrid } from "@/components/site/services-grid";
-import { SectionHeading } from "@/components/site/section-heading";
+import { SectionHeading } from "@/components/ui/typography/section-heading";
 import { ProcessSteps } from "@/components/site/process-steps";
 import { CtaBand } from "@/components/site/cta-band";
+import { NoiseOverlay } from "@/components/ui/backgrounds/noise-overlay";
+import { InteractiveBackground } from "@/components/ui/interactive-background/interactive-background";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services">): Promise<Metadata> {
   const { lang } = await params;
@@ -24,7 +26,9 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
       <section className="container-x pb-20">
         <ServicesGrid locale={lang} />
       </section>
-      <section className="noise relative overflow-hidden bg-ink py-20 sm:py-28">
+      <section className="relative isolate overflow-hidden bg-ink py-20 sm:py-28" data-spotlight="">
+        <InteractiveBackground tone="dark" />
+        <NoiseOverlay />
         <div className="container-x relative">
           <SectionHeading eyebrow={t.services.eyebrow} title={t.services.whyTitle} invert className="mb-12" />
           <ProcessSteps locale={lang} />

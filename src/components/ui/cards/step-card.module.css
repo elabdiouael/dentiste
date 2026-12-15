@@ -1,0 +1,94 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .card {
+    overflow: hidden;
+    padding: 1.75rem;
+  }
+  .bar {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-brand-400), var(--color-brand-200), var(--color-accent-400));
+    transform-origin: left;
+    scale: 0 1;
+    transition: scale 0.9s var(--ease-out-expo);
+  }
+  :global([dir="rtl"]) .bar {
+    transform-origin: right;
+  }
+  .number {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 3.75rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(120 197 236 / 0.6);
+  }
+  /* gradient copy revealed by a wipe */
+  .number::after {
+    content: attr(data-n);
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-brand-200), var(--color-brand-400));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 0;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.7s var(--ease-out-expo);
+  }
+  .title {
+    margin-top: 1.5rem;
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: white;
+    transition: translate 0.5s var(--ease-out-expo);
+  }
+  .text {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: rgb(255 255 255 / 0.6);
+    transition: color 0.4s;
+  }
+
+  @media (hover: hover) {
+    .card:hover .bar {
+      scale: 1 1;
+    }
+    .card:hover .number::after {
+      clip-path: inset(0 0 0 0);
+    }
+    .card:hover .title {
+      translate: 0 -2px;
+    }
+    .card:hover .text {
+      color: rgb(255 255 255 / 0.8);
+    }
+  }
+  /* Touch: fill the number as the card scrolls into view */
+  @media (hover: none) {
+    @supports (animation-timeline: view()) {
+      .number::after {
+        animation: fill linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 45%;
+      }
+      .bar {
+        animation: draw linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 50%;
+      }
+    }
+  }
+  @keyframes fill {
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes draw {
+    to { scale: 1 1; }
+  }
+}

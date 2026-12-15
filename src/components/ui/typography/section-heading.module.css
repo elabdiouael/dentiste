@@ -1,0 +1,28 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .root {
+    max-width: 48rem;
+  }
+  .center {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .title {
+    margin-top: 1rem;
+  }
+  .subtitle {
+    margin-top: 1rem;
+  }
+  .center .subtitle {
+    margin-inline: auto;
+    max-width: 42rem;
+  }
+  .invert .title {
+    color: white;
+  }
+  .invert .subtitle {
+    color: rgb(255 255 255 / 0.7);
+  }
+}

@@ -1,0 +1,151 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .btn {
+    --bg: var(--color-brand-500);
+    --fg: white;
+    --fill: var(--color-brand-700);
+    --fill-fg: white;
+    --border: transparent;
+    --shadow: var(--shadow-glow);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    overflow: hidden;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--fg);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+    translate: var(--tx, 0) var(--ty, 0);
+    transition:
+      color 0.4s var(--ease-out-expo),
+      border-color 0.4s,
+      box-shadow 0.4s,
+      scale 0.25s var(--ease-spring),
+      translate 0.5s var(--ease-out-expo);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn[data-magnetic] {
+    transition:
+      color 0.4s var(--ease-out-expo),
+      border-color 0.4s,
+      box-shadow 0.4s,
+      scale 0.25s var(--ease-spring),
+      translate 0.25s var(--ease-out-expo);
+  }
+
+  /* sizes */
+  .sm { padding: 0.7rem 1.1rem; font-size: 0.85rem; }
+  .md { padding: 0.95rem 1.5rem; font-size: 0.9rem; }
+  .lg { padding: 1.1rem 1.85rem; font-size: 1rem; }
+  .block { display: flex; width: 100%; }
+
+  /* variants */
+  .dark { --bg: var(--color-ink); --fill: var(--color-brand-600); --shadow: var(--shadow-lift); }
+  .light { --bg: white; --fg: var(--color-ink); --fill: var(--color-brand-50); --fill-fg: var(--color-brand-700); --shadow: var(--shadow-lift); }
+  .outline { --bg: white; --fg: var(--color-ink); --border: rgb(11 26 44 / 0.1); --fill: var(--color-ink); --fill-fg: white; --shadow: var(--shadow-soft); }
+  .outline-invert { --bg: transparent; --fg: white; --border: rgb(255 255 255 / 0.22); --fill: white; --fill-fg: var(--color-ink); --shadow: none; }
+  .whatsapp { --bg: #25d366; --fill: #128c4a; --shadow: 0 10px 30px -10px rgb(37 211 102 / 0.6); }
+
+  /* Colour wipe: a pill that rises from below and fills the button. */
+  .fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--fill);
+    clip-path: circle(0% at 50% 120%);
+    transition: clip-path 0.6s var(--ease-out-expo);
+  }
+  /* Light sweep */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+    translate: -120% 0;
+  }
+
+  .icon,
+  .label,
+  .arrow {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+  }
+  .icon :global(svg) {
+    width: 1.15em;
+    height: 1.15em;
+    transition: rotate 0.5s var(--ease-spring), scale 0.5s var(--ease-spring);
+  }
+
+  /* Arrow swap: the arrow flies out top-right, a twin flies in from bottom-left. */
+  .arrow {
+    position: relative;
+    width: 1.05em;
+    height: 1.05em;
+    overflow: hidden;
+    opacity: 0.85;
+  }
+  .arrowA,
+  .arrowB {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: translate 0.45s var(--ease-out-expo);
+  }
+  .arrowB {
+    translate: -110% 110%;
+  }
+  :global([dir="rtl"]) .arrow {
+    scale: -1 1;
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      color: var(--fill-fg);
+      border-color: var(--fill);
+    }
+    .btn:hover .fill {
+      clip-path: circle(150% at 50% 120%);
+    }
+    .btn:hover::after {
+      translate: 120% 0;
+      transition: translate 0.8s var(--ease-out-expo);
+    }
+    .btn:hover .icon :global(svg) {
+      rotate: -12deg;
+      scale: 1.15;
+    }
+    .btn:hover .arrowA {
+      translate: 110% -110%;
+    }
+    .btn:hover .arrowB {
+      translate: 0 0;
+    }
+  }
+  .btn:active {
+    scale: 0.96;
+  }
+  .btn:focus-visible .fill {
+    clip-path: circle(150% at 50% 120%);
+  }
+  .btn:focus-visible {
+    color: var(--fill-fg);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}

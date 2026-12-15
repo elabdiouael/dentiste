@@ -1,0 +1,26 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .grid {
+    --line: rgb(11 26 44 / 0.05);
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: center top;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 40%, transparent 100%);
+  }
+  .invert {
+    --line: rgb(255 255 255 / 0.06);
+  }
+  @media (max-width: 639px) {
+    .grid {
+      background-size: 40px 40px;
+    }
+  }
+}

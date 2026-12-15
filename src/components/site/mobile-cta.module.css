@@ -1,0 +1,64 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .bar {
+    position: fixed;
+    inset-inline: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.375rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    background: rgb(255 255 255 / 0.9);
+    backdrop-filter: blur(16px) saturate(1.6);
+    box-shadow: var(--shadow-lift);
+    animation: slide-up 0.8s var(--ease-out-expo) 0.6s backwards;
+  }
+  @keyframes slide-up {
+    from { translate: 0 150%; }
+  }
+  .call {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    transition: background-color 0.3s, scale 0.25s var(--ease-spring);
+  }
+  .call:active {
+    scale: 0.94;
+    background: var(--color-brand-50);
+  }
+  .callIcon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-brand-500);
+    animation: ring 3.5s var(--ease-out-expo) 2s infinite;
+  }
+  @keyframes ring {
+    0%, 20%, 100% { rotate: 0deg; }
+    3% { rotate: -18deg; }
+    6% { rotate: 16deg; }
+    9% { rotate: -12deg; }
+    12% { rotate: 8deg; }
+    15% { rotate: -4deg; }
+  }
+  @media (min-width: 1024px) {
+    .bar {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .callIcon {
+      animation: none;
+    }
+  }
+}

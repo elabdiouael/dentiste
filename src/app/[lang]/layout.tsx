@@ -10,6 +10,8 @@ import { Footer } from "@/components/site/footer";
 import { MobileCta } from "@/components/site/mobile-cta";
 import { JsonLd } from "@/components/site/json-ld";
 import { siteUrl } from "@/lib/seo";
+import { PointerEffects } from "@/components/ui/animations/pointer-effects";
+import { CursorFollower } from "@/components/ui/cursor/cursor-follower";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -71,6 +73,8 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
         <Footer locale={lang} />
         <MobileCta locale={lang} phone={settings.phone} labels={{ call: t.nav.call, book: t.nav.book }} />
         <JsonLd locale={lang} />
+        <PointerEffects />
+        <CursorFollower />
       </body>
     </html>
   );

@@ -1,0 +1,48 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .root {
+    overflow: hidden;
+  }
+  .fade {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    gap: var(--gap);
+    animation: slide var(--duration, 40s) linear infinite;
+  }
+  .reverse .track {
+    animation-direction: reverse;
+  }
+  .group {
+    display: flex;
+    gap: var(--gap);
+    flex-shrink: 0;
+  }
+  @media (hover: hover) {
+    .root:hover .track,
+    .root:focus-within .track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes slide {
+    to {
+      /* one group + one gap */
+      transform: translateX(calc(-50% - var(--gap) / 2));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+    .root {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+  }
+}

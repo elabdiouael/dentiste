@@ -1,0 +1,128 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Header-specific pieces (the reusable ones live in components/ui/navigation). */
+  .bar {
+    border: 1px solid transparent;
+    transition:
+      background-color 0.5s var(--ease-out-expo),
+      border-color 0.5s,
+      box-shadow 0.5s,
+      max-width 0.6s var(--ease-out-expo),
+      translate 0.6s var(--ease-out-expo);
+  }
+  .scrolled {
+    border-color: rgb(255 255 255 / 0.7);
+    background: rgb(255 255 255 / 0.9);
+    box-shadow: var(--shadow-soft);
+  }
+  @media (min-width: 768px) {
+    .scrolled {
+      background: rgb(255 255 255 / 0.68);
+      backdrop-filter: blur(20px) saturate(1.6);
+    }
+  }
+  @media (min-width: 1024px) {
+    /* the bar tightens a little once you scroll */
+    .scrolled {
+      max-width: 72rem;
+      translate: 0 4px;
+    }
+  }
+
+  .logo :global(img) {
+    transition: scale 0.5s var(--ease-spring), rotate 0.5s var(--ease-spring);
+  }
+  @media (hover: hover) {
+    .logo:hover :global(img) {
+      scale: 1.06;
+      rotate: -2deg;
+    }
+  }
+
+  .phone {
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    border: 1px solid rgb(11 26 44 / 0.1);
+    background: white;
+    color: var(--color-ink);
+    translate: var(--tx, 0) var(--ty, 0);
+    transition: border-radius 0.5s var(--ease-out-expo), background-color 0.3s, color 0.3s, border-color 0.3s, translate 0.3s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .phone:hover {
+      border-radius: 0.8rem;
+      background: var(--color-brand-500);
+      border-color: var(--color-brand-500);
+      color: white;
+    }
+    .phone:hover :global(svg) {
+      animation: ring 0.8s var(--ease-out-expo);
+    }
+  }
+  @keyframes ring {
+    15% { rotate: -18deg; }
+    30% { rotate: 16deg; }
+    45% { rotate: -12deg; }
+    60% { rotate: 8deg; }
+    75% { rotate: -4deg; }
+  }
+
+  .book {
+    position: relative;
+    isolation: isolate;
+    align-items: center;
+    gap: 0.6rem;
+    overflow: hidden;
+    padding: 0.35rem 0.35rem 0.35rem 1.25rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lift);
+    translate: var(--tx, 0) var(--ty, 0);
+    transition: translate 0.3s var(--ease-out-expo), scale 0.25s var(--ease-spring);
+  }
+  :global([dir="rtl"]) .book {
+    padding: 0.35rem 1.25rem 0.35rem 0.35rem;
+  }
+  /* the arrow disc expands to fill the whole button */
+  .book::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.35rem;
+    inset-inline-end: 0.35rem;
+    z-index: -1;
+    width: 2rem;
+    border-radius: 999px;
+    background: var(--color-brand-500);
+    transition: width 0.55s var(--ease-out-expo), inset 0.55s var(--ease-out-expo);
+  }
+  .bookArrow {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    transition: rotate 0.5s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .book:hover::before {
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: 100%;
+    }
+    .book:hover .bookArrow {
+      rotate: 45deg;
+    }
+    :global([dir="rtl"]) .book:hover .bookArrow {
+      rotate: -45deg;
+    }
+  }
+  .book:active {
+    scale: 0.95;
+  }
+}

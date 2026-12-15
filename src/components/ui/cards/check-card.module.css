@@ -1,0 +1,66 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .item {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    gap: 0.75rem;
+    overflow: hidden;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-soft);
+    transition: translate 0.5s var(--ease-out-expo), box-shadow 0.5s;
+  }
+  .item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, var(--color-brand-50), white);
+    transform-origin: left;
+    scale: 0 1;
+    transition: scale 0.6s var(--ease-out-expo);
+  }
+  :global([dir="rtl"]) .item::before {
+    transform-origin: right;
+    background: linear-gradient(270deg, var(--color-brand-50), white);
+  }
+  .tick {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--color-brand-500);
+    color: white;
+    transition: scale 0.5s var(--ease-spring), rotate 0.5s var(--ease-spring), box-shadow 0.4s;
+  }
+  .tick :global(svg) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  @media (hover: hover) {
+    .item:hover {
+      translate: 4px 0;
+      box-shadow: var(--shadow-lift);
+    }
+    :global([dir="rtl"]) .item:hover {
+      translate: -4px 0;
+    }
+    .item:hover::before {
+      scale: 1 1;
+    }
+    .item:hover .tick {
+      scale: 1.2;
+      rotate: -360deg;
+      box-shadow: 0 0 0 5px rgb(30 155 215 / 0.15);
+    }
+  }
+}

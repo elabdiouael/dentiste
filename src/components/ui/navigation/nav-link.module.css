@@ -1,0 +1,68 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .link {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(11 26 44 / 0.62);
+    transition: color 0.3s;
+  }
+  .link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgb(30 155 215 / 0.1);
+    scale: 0.6;
+    opacity: 0;
+    transition: scale 0.45s var(--ease-spring), opacity 0.3s, background-color 0.3s;
+  }
+  .active {
+    color: var(--color-ink);
+  }
+  .active::before {
+    scale: 1;
+    opacity: 1;
+    background: white;
+    box-shadow: var(--shadow-soft);
+  }
+  /* Text roll */
+  .roll {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    line-height: 1.25;
+  }
+  .roll > span {
+    display: inline-block;
+    transition: translate 0.45s var(--ease-out-expo);
+  }
+  .roll::after {
+    content: attr(data-text);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 100%;
+    color: var(--color-brand-600);
+    transition: translate 0.45s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .link:hover {
+      color: var(--color-ink);
+    }
+    .link:hover::before {
+      scale: 1;
+      opacity: 1;
+    }
+    .link:hover .roll > span,
+    .link:hover .roll::after {
+      translate: 0 -100%;
+    }
+  }
+}

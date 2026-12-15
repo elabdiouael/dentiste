@@ -1,0 +1,50 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .frame {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.8s var(--ease-out-expo), box-shadow 0.6s;
+  }
+  .frame[data-tilting] {
+    transition: transform 0.15s linear;
+  }
+  .inner {
+    position: absolute;
+    inset: -6% 0;
+    transition: scale 1.2s var(--ease-out-expo);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .inner {
+        animation: drift linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+  @keyframes drift {
+    from { transform: translateY(-5%); }
+    to { transform: translateY(5%); }
+  }
+  .glare {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(500px circle at var(--mx) var(--my), rgb(255 255 255 / 0.28), transparent 45%);
+    opacity: 0;
+    mix-blend-mode: soft-light;
+    transition: opacity 0.5s;
+  }
+  @media (hover: hover) {
+    .frame:hover .inner {
+      scale: 1.05;
+    }
+    .frame:hover .glare {
+      opacity: 1;
+    }
+  }
+}

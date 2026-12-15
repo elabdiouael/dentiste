@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { Check, Loader2, Send } from "lucide-react";
 import { keepValues } from "@/lib/submit";
+import { Button } from "@/components/ui/buttons/button";
 import { submitContact, type ContactState } from "@/lib/actions/public";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
@@ -12,7 +13,7 @@ export function ContactForm({ t, locale }: { t: Dictionary["contact"]; locale: L
   if (state?.ok) {
     return (
       <div className="flex h-full flex-col items-center justify-center rounded-4xl bg-brand-50 p-10 text-center">
-        <span className="flex size-14 items-center justify-center rounded-full bg-brand-500 text-white">
+        <span className="animate-pop flex size-14 items-center justify-center rounded-full bg-brand-500 text-white">
           <Check className="size-7" strokeWidth={3} />
         </span>
         <p className="mt-5 max-w-sm font-semibold text-ink">{t.success}</p>
@@ -46,14 +47,9 @@ export function ContactForm({ t, locale }: { t: Dictionary["contact"]; locale: L
       </label>
       <p className="text-xs text-ink/50 sm:col-span-2">{t.consent}</p>
       {state?.error && <p className="rounded-xl bg-accent-50 px-4 py-3 text-sm font-semibold text-accent-600 sm:col-span-2">{t.error}</p>}
-      <button
-        type="submit"
-        disabled={pending}
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-sm font-bold text-white transition hover:bg-brand-600 disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
-      >
-        {pending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4 rtl:-scale-x-100" />}
+      <Button type="submit" disabled={pending} variant="dark" icon={pending ? <Loader2 className="animate-spin" /> : <Send className="rtl:-scale-x-100" />} magnetic className="sm:col-span-2 sm:justify-self-start">
         {t.send}
-      </button>
+      </Button>
     </form>
   );
 }

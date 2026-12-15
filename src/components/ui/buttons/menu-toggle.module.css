@@ -1,0 +1,60 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: white;
+    transition: background-color 0.3s, scale 0.25s var(--ease-spring), border-radius 0.5s var(--ease-out-expo);
+  }
+  .btn:active {
+    scale: 0.9;
+  }
+  .open {
+    background: var(--color-brand-500);
+    border-radius: 0.9rem;
+  }
+  .lines {
+    position: relative;
+    width: 18px;
+    height: 14px;
+  }
+  .lines span {
+    position: absolute;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      top 0.3s var(--ease-out-expo) 0.15s,
+      rotate 0.35s var(--ease-spring),
+      opacity 0.2s,
+      width 0.3s var(--ease-out-expo);
+  }
+  .lines span:nth-child(1) { top: 0; }
+  .lines span:nth-child(2) { top: 6px; width: 70%; }
+  .lines span:nth-child(3) { top: 12px; }
+
+  @media (hover: hover) {
+    .btn:not(.open):hover .lines span:nth-child(2) {
+      width: 100%;
+    }
+  }
+
+  .open .lines span {
+    transition:
+      top 0.3s var(--ease-out-expo),
+      rotate 0.45s var(--ease-spring) 0.15s,
+      opacity 0.2s,
+      width 0.3s;
+  }
+  .open .lines span:nth-child(1) { top: 6px; rotate: 45deg; }
+  .open .lines span:nth-child(2) { opacity: 0; width: 0; }
+  .open .lines span:nth-child(3) { top: 6px; rotate: -45deg; }
+}

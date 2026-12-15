@@ -1,0 +1,42 @@
+/* Inside the `components` layer so Tailwind utilities passed via className can override these rules. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .root {
+    display: inline;
+  }
+  .mask {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.2em;
+    /* room for descenders and italic overhang */
+    padding-block: 0.08em;
+    margin-block: -0.08em;
+    vertical-align: top;
+  }
+  .word {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(110%) rotate(4deg);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .now .word {
+      animation: rise 1s var(--ease-out-expo) both;
+      animation-delay: var(--d, 0s);
+    }
+    @supports (animation-timeline: view()) {
+      .scroll .word {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry calc(var(--i, 0) * 4%) entry calc(70% + var(--i, 0) * 4%);
+      }
+    }
+  }
+}
