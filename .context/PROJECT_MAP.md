@@ -1,11 +1,11 @@
 # Project: dentiste
-_llm_extractor v3.0 · 2026-12-15 15:01 · 45 files · ~14,718 tokens_
+_llm_extractor v3.0 · 2026-12-15 15:16 · 42 files · ~14,683 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Tailwind, Prisma, TypeScript, Zod
-**Files:** tsx 99, ts 46, css 31, md 4, js 3, json 2, bash 1, yaml 1, prisma 1, toml 1, sql 1
+**Files:** tsx 105, ts 46, css 35, md 4, js 3, json 2, bash 1, yaml 1, prisma 1, toml 1, sql 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`prisma generate && node scripts/db-migrate.mjs && next build` | build:local=`prisma generate && next build` | start=`next start` | lint=`eslint` | typecheck=`tsc --noEmit` | postinstall=`prisma generate` | db:migrate=`prisma migrate dev` | db:deploy=`node scripts/db-migrate.mjs` | db:seed=`tsx prisma/seed.ts` | db:studio=`prisma studio` · deps: @prisma/client@6.19.3, @vercel/blob@2.9.0, bcryptjs@3.0.3, clsx@2.1.1, date-fns@4.4.0, date-fns-tz@3.2.0, lucide-react@1.91.0, next@16.5.1, react@19.3.1, react-dom@19.3.1, server-only@0.0.1, tailwind-merge@3.7.3, zod@4.6.7 · devDeps: @tailwindcss/turbopack, @types/bcryptjs, @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, prisma, tailwindcss, tsx, typescript
 
@@ -42,6 +42,7 @@ dentiste/
         layout.tsx [omitted]
         not-found.tsx [omitted]
         page.tsx [omitted]
+        template.tsx [omitted]
       admin/
         (panel)/
           activity/ (1 files omitted)
@@ -85,10 +86,10 @@ dentiste/
         services-marquee.tsx [sig]
         … +22 files omitted
       ui/
-        animations/ (7 files omitted)
+        animations/ (12 files omitted)
         backgrounds/ (6 files omitted)
-        badges/ (2 files omitted)
-        buttons/ (6 files omitted)
+        badges/ (4 files omitted)
+        buttons/ (8 files omitted)
         cards/
           mini-service-card.tsx [sig]
           service-card.tsx [sig]
@@ -121,9 +122,6 @@ dentiste/
       setup/
         status.ts [sig]
         defaults.ts [omitted]
-      db-url.mjs [sig]
-      db.ts
-      fonts.ts
       labels.ts
       messages.ts [sig]
       phone.ts [sig]
@@ -132,7 +130,7 @@ dentiste/
       time.ts [sig]
       upload.ts [sig]
       utils.ts [sig]
-      … +5 files omitted
+      … +8 files omitted
     proxy.ts [omitted]
   README.md
   eslint.config.mjs
@@ -795,12 +793,12 @@ To change how something looks or moves, open only its `.module.css`.
 
 | Folder | Elements |
 | --- | --- |
-| `animations/` | `reveal` (scroll / load entrance), `split-text` (word-by-word titles), `marquee` (infinite loop), `pointer-effects` (global engine, see below) |
+| `animations/` | `reveal` (scroll / load entrance), `split-text` (word-by-word titles), `marquee` (infinite loop), `scroll-progress` (top bar), `page-transition` (fade between pages), `pointer-effects` + `touch-effects` (global engines, see below) |
 | `backgrounds/` | `aurora-background` (drifting colour blobs), `grid-background`, `noise-overlay` |
 | `interactive-background/` | `interactive-background` — dot grid that lights up around the cursor (drifts by itself on phones) |
 | `cursor/` | `cursor-follower` — ring that trails the mouse and changes shape on links / images / text fields (desktop only) |
-| `buttons/` | `button` (CTA: colour wipe, light sweep, arrow swap, magnetic), `icon-button` (circle → square + brand fill), `menu-toggle` (burger → ✕) |
-| `badges/` | `eyebrow` (pill with pulsing dot + sheen) |
+| `buttons/` | `button` (CTA: colour wipe, light sweep, arrow swap, magnetic), `icon-button` (circle → square + brand fill), `menu-toggle` (burger → ✕), `back-to-top` (scroll-progress ring) |
+| `badges/` | `eyebrow` (pill with pulsing dot + sheen), `rotating-badge` (circular rotating stamp) |
 | `cards/` | `spotlight-card` (base surface: cursor glow, lit border, 3D tilt), `service-card`, `highlight-card`, `step-card`, `review-card`, `pillar-card`, `check-card`, `gallery-card`, `floating-chip`, `info-row`, `mini-service-card` |
 | `media/` | `parallax-image` (scroll parallax + 3D tilt + glare) |
 | `navigation/` | `nav-link` (text roll + pill), `footer-link` (arrow slide), `mobile-menu` (circular reveal + cascade) |
@@ -815,6 +813,23 @@ and writes CSS variables on elements that opt in with a data attribute, so compo
 - `data-tilt="8"` → `--rx` / `--ry` (3D tilt, max degrees)
 - `data-magnetic="0.3"` → `--tx` / `--ty` (element leans toward the cursor)
 - `data-cursor="view"` → the cursor follower becomes a big “+” disc
+
+## Phones (no hover)
+
+`animations/touch-effects.tsx` gives touch screens the same effects. It sets `data-active` on elements with `data-fx`:
+
+- `data-fx="touch"` → active while the finger is on it (buttons, chips, links)
+- `data-fx="view"` → also active while it crosses the middle of the screen during scroll (cards, images)
+
+Every `@media (hover: hover) { … :hover … }` block in a module has a twin `@media (hover: none) { … [data-active] … }`.
+When you change a hover effect, change its twin too. The touch point is written to `--mx` / `--my`,
+so glows and the button colour fill start under the finger.
+
+## Performance rules
+
+- Never animate a CSS custom property continuously (it re-styles the whole subtree every frame); move things with `translate` / `transform`.
+- No `backdrop-filter` or `mix-blend-mode` on large or fixed elements on phones.
+- The main above-the-fold image must not start at `opacity: 0` (use `Reveal effect="zoom"`) so the first paint stays fast.
 
 ## Rules
 
@@ -860,51 +875,6 @@ export function ServiceCard({
   index: number;
   featured?: boolean;
 }) { … }
-```
-
-### src/lib/db-url.mjs · signatures only
-```js
-const isPg = (v) => typeof v === "string" && /^postgres(ql)?:\/\//.test(v.trim());
-const isAccelerate = (v) => typeof v === "string" && /^prisma(\+postgres)?:\/\//.test(v.trim());
-
-function find(env, names, suffixes) { … }
-
-export function databaseUrls(env = process.env) { … }
-```
-
-### src/lib/db.ts
-```ts
-import "server-only";
-import { PrismaClient } from "@prisma/client";
-import { databaseUrls } from "./db-url.mjs";
-
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
-
-export const db =
-  globalForPrisma.prisma ??
-  new PrismaClient({
-    datasourceUrl: databaseUrls().pooled,
-    log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
-  });
-
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = db;
-```
-
-### src/lib/fonts.ts
-```ts
-import { Manrope, Instrument_Serif } from "next/font/google";
-
-export const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
-
-export const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-export const fontVariables = `${manrope.variable} ${instrument.variable}`;
 ```
 
 ### src/lib/labels.ts
@@ -1498,4 +1468,4 @@ export async function dbHealth(): Promise<DbHealth> { … }
 export const setupKeyRequired = () => Boolean(process.env.SETUP_KEY);
 ```
 ## Not included
-- omitted (budget): 145 files — see `[omitted]` in Structure
+- omitted (budget): 158 files — see `[omitted]` in Structure
