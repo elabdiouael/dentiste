@@ -63,4 +63,22 @@
       box-shadow: 0 0 0 5px rgb(30 155 215 / 0.15);
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .item[data-active] {
+      translate: 4px 0;
+      box-shadow: var(--shadow-lift);
+    }
+    :global([dir="rtl"]) .item[data-active] {
+      translate: -4px 0;
+    }
+    .item[data-active]::before {
+      scale: 1 1;
+    }
+    .item[data-active] .tick {
+      scale: 1.2;
+      rotate: -360deg;
+      box-shadow: 0 0 0 5px rgb(30 155 215 / 0.15);
+    }
+  }
 }

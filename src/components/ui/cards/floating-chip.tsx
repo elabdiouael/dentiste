@@ -37,11 +37,11 @@ export function FloatingChip({
     </>
   );
   return href ? (
-    <Link href={href} className={cls} style={style} data-magnetic="0.2">
+    <Link href={href} className={cls} style={style} data-magnetic="0.2" data-fx="touch">
       {inner}
     </Link>
   ) : (
-    <div className={cls} style={style}>
+    <div className={cls} style={style} data-fx="touch">
       {inner}
     </div>
   );

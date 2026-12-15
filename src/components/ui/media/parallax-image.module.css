@@ -47,4 +47,13 @@
       opacity: 1;
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .frame[data-active] .inner {
+      scale: 1.05;
+    }
+    .frame[data-active] .glare {
+      opacity: 1;
+    }
+  }
 }

@@ -2,7 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { cx as cn } from "@/lib/cx";
 import styles from "./reveal.module.css";
 
-type Effect = "up" | "fade" | "scale" | "blur" | "left" | "right";
+/** `zoom` never hides the element (no opacity) — use it for the main above-the-fold image so it paints immediately. */
+type Effect = "up" | "fade" | "scale" | "blur" | "left" | "right" | "zoom";
 
 /**
  * Entrance animation in pure CSS (no JavaScript, never waits for hydration).

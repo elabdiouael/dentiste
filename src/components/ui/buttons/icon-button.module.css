@@ -49,6 +49,20 @@
       scale: 1.1;
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .btn[data-active] {
+      border-radius: 0.9rem;
+      background: var(--brand);
+      border-color: var(--brand);
+      color: white;
+      box-shadow: 0 12px 28px -10px var(--brand);
+    }
+    .btn[data-active] .icon {
+      rotate: 360deg;
+      scale: 1.1;
+    }
+  }
   .btn:active {
     scale: 0.9;
   }

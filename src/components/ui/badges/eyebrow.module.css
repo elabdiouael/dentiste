@@ -21,7 +21,6 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    backdrop-filter: blur(8px);
     transition: border-color 0.3s, translate 0.4s var(--ease-spring);
   }
   :global([dir="rtl"]) .pill {

@@ -51,4 +51,17 @@
       color: var(--color-brand-600);
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .row[data-active] .icon {
+      background: var(--color-brand-500);
+      color: white;
+      rotate: -12deg;
+      border-radius: 50%;
+    }
+    .row[data-active] .value :global(a) {
+      background-size: 100% 1.5px;
+      color: var(--color-brand-600);
+    }
+  }
 }

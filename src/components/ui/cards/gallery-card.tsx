@@ -28,7 +28,7 @@ export function GalleryCard({
   sizes: string;
 }) {
   return (
-    <button type="button" onClick={onOpen} className={cx(styles.card, rail && styles.rail)} data-cursor="view" data-tilt="4">
+    <button type="button" onClick={onOpen} className={cx(styles.card, rail && styles.rail)} data-cursor="view" data-tilt="4" data-fx={rail ? "touch" : "view"}>
       <span className={styles.frame}>
         <Image
           src={image}

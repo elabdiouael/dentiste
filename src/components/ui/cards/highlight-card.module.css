@@ -77,6 +77,27 @@
       color: var(--color-brand-700);
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .card[data-active] {
+      --card-bg: white;
+      --card-edge: rgb(11 26 44 / 0.06);
+    }
+    .card[data-active] .icon {
+      border-radius: 50%;
+      background: var(--color-accent-500);
+      color: white;
+      rotate: -12deg;
+    }
+    .card[data-active] .icon::after {
+      opacity: 1;
+      scale: 1;
+      animation-play-state: running;
+    }
+    .card[data-active] .title {
+      color: var(--color-brand-700);
+    }
+  }
   @media (hover: none) {
     .card {
       --card-bg: white;

@@ -94,6 +94,34 @@
       translate: 0 0;
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .card[data-active] {
+      color: white;
+      translate: 0 -3px;
+      box-shadow: var(--shadow-lift);
+    }
+    .card[data-active]::before {
+      clip-path: circle(150% at 2.5rem 50%);
+    }
+    :global([dir="rtl"]) .card[data-active]::before {
+      clip-path: circle(150% at calc(100% - 2.5rem) 50%);
+    }
+    .card[data-active] .icon {
+      background: rgb(255 255 255 / 0.1);
+      color: var(--color-brand-300);
+      rotate: 360deg;
+    }
+    .card[data-active] .arrow {
+      color: white;
+    }
+    .card[data-active] .arrow :global(svg:first-child) {
+      translate: 110% -110%;
+    }
+    .card[data-active] .arrow :global(svg:last-child) {
+      translate: 0 0;
+    }
+  }
   .card:active {
     scale: 0.97;
   }

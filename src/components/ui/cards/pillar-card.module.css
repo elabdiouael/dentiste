@@ -67,4 +67,20 @@
       translate: 0 -3px;
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .card[data-active] .wave {
+      translate: 0 0;
+      rotate: 3deg;
+    }
+    .card[data-active] .icon::before {
+      scale: 1.25;
+      background: var(--color-brand-500);
+      border-radius: 58% 42% 40% 60% / 55% 55% 45% 45%;
+    }
+    .card[data-active] .icon :global(svg) {
+      color: white;
+      translate: 0 -3px;
+    }
+  }
 }

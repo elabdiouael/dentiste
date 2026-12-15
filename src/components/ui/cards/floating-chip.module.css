@@ -68,6 +68,21 @@
     .dark:hover { background: var(--color-brand-600); }
     .dark:hover .icon { background: rgb(255 255 255 / 0.2); }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .chip[data-active] {
+      scale: 1.06;
+      box-shadow: 0 30px 50px -20px rgb(11 26 44 / 0.35);
+    }
+    .chip[data-active] .icon {
+      animation: wiggle 0.6s var(--ease-out-expo);
+      border-radius: 50%;
+    }
+    .brand[data-active] .icon { background: var(--color-brand-500); color: white; }
+    .accent[data-active] .icon { background: var(--color-accent-500); color: white; }
+    .dark[data-active] { background: var(--color-brand-600); }
+    .dark[data-active] .icon { background: rgb(255 255 255 / 0.2); }
+  }
   .chip:active {
     scale: 0.96;
   }

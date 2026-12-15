@@ -166,10 +166,37 @@
       scale: 1.5;
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
   @media (hover: none) {
-    .index {
+    .card[data-active] .iconTile {
+      border-radius: 50%;
+      background: var(--tile-bg-hover);
+      color: white;
+      rotate: -10deg;
+      scale: 1.08;
+    }
+    .card[data-active] .iconSvg {
+      rotate: 370deg;
+    }
+    .card[data-active] .arrow {
+      rotate: 45deg;
+      scale: 1.1;
+      background: var(--arrow-hover-bg);
+      border-color: var(--arrow-hover-bg);
+      color: var(--arrow-hover-fg);
+    }
+    :global([dir="rtl"]) .card[data-active] .arrow {
+      rotate: -45deg;
+    }
+    .card[data-active] .underline {
+      background-size: 100% 2px;
+    }
+    .card[data-active] .index {
       opacity: 1;
       translate: 0 0;
+    }
+    .card[data-active] .halo {
+      scale: 1.5;
     }
   }
 }

@@ -93,8 +93,7 @@
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.15);
-    backdrop-filter: blur(8px);
+    background: rgb(11 26 44 / 0.35);
     transition: background-color 0.35s, color 0.35s, border-radius 0.5s var(--ease-out-expo), rotate 0.5s var(--ease-spring), scale 0.4s var(--ease-spring);
   }
   .expand :global(svg) {
@@ -117,6 +116,29 @@
       translate: 0 -4px;
     }
     .card:hover .expand {
+      background: white;
+      color: var(--color-ink);
+      border-radius: 0.8rem;
+      rotate: 90deg;
+      scale: 1.1;
+    }
+  }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .card[data-active] {
+      box-shadow: var(--shadow-lift);
+    }
+    .card[data-active] .img {
+      scale: 1.12;
+    }
+    .card[data-active] .shade::after {
+      clip-path: inset(0 0 0 0);
+    }
+    .card[data-active] .category,
+    .card[data-active] .title {
+      translate: 0 -4px;
+    }
+    .card[data-active] .expand {
       background: white;
       color: var(--color-ink);
       border-radius: 0.8rem;

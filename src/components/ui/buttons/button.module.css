@@ -135,6 +135,30 @@
       translate: 0 0;
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .btn[data-active] {
+      color: var(--fill-fg);
+      border-color: var(--fill);
+    }
+    .btn[data-active] .fill {
+      clip-path: circle(150% at 50% 120%);
+    }
+    .btn[data-active]::after {
+      translate: 120% 0;
+      transition: translate 0.8s var(--ease-out-expo);
+    }
+    .btn[data-active] .icon :global(svg) {
+      rotate: -12deg;
+      scale: 1.15;
+    }
+    .btn[data-active] .arrowA {
+      translate: 110% -110%;
+    }
+    .btn[data-active] .arrowB {
+      translate: 0 0;
+    }
+  }
   .btn:active {
     scale: 0.96;
   }
@@ -147,5 +171,15 @@
   .btn:disabled {
     opacity: 0.6;
     pointer-events: none;
+  }
+
+  /* touch: the colour fill grows from the exact point the finger landed (ripple) */
+  @media (hover: none) {
+    .fill {
+      clip-path: circle(0% at var(--mx) var(--my));
+    }
+    .btn[data-active] .fill {
+      clip-path: circle(150% at var(--mx) var(--my));
+    }
   }
 }

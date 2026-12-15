@@ -70,19 +70,19 @@
       color: rgb(255 255 255 / 0.8);
     }
   }
-  /* Touch: fill the number as the card scrolls into view */
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
   @media (hover: none) {
-    @supports (animation-timeline: view()) {
-      .number::after {
-        animation: fill linear both;
-        animation-timeline: view();
-        animation-range: entry 40% cover 45%;
-      }
-      .bar {
-        animation: draw linear both;
-        animation-timeline: view();
-        animation-range: entry 40% cover 50%;
-      }
+    .card[data-active] .bar {
+      scale: 1 1;
+    }
+    .card[data-active] .number::after {
+      clip-path: inset(0 0 0 0);
+    }
+    .card[data-active] .title {
+      translate: 0 -2px;
+    }
+    .card[data-active] .text {
+      color: rgb(255 255 255 / 0.8);
     }
   }
   @keyframes fill {

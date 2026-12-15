@@ -123,4 +123,27 @@
       animation-play-state: running;
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .card[data-active] .quote {
+      opacity: 1;
+      rotate: 0deg;
+      translate: 0 0;
+    }
+    .card[data-active] .stars :global(svg) {
+      scale: 1.25;
+      rotate: 72deg;
+    }
+    .card[data-active] .stars :global(svg:nth-child(2)) { transition-delay: 0.05s; }
+    .card[data-active] .stars :global(svg:nth-child(3)) { transition-delay: 0.1s; }
+    .card[data-active] .stars :global(svg:nth-child(4)) { transition-delay: 0.15s; }
+    .card[data-active] .stars :global(svg:nth-child(5)) { transition-delay: 0.2s; }
+    .card[data-active] .google {
+      rotate: 360deg;
+    }
+    .card[data-active] .avatar::before {
+      opacity: 1;
+      animation-play-state: running;
+    }
+  }
 }

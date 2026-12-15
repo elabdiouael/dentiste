@@ -10,7 +10,7 @@ import styles from "./parallax-image.module.css";
  */
 export function ParallaxImage({ children, tilt = 6, glare = true, className, overlay }: { children: ReactNode; tilt?: number; glare?: boolean; className?: string; overlay?: ReactNode }) {
   return (
-    <div className={cx(styles.frame, className)} data-tilt={tilt || undefined} data-spotlight="">
+    <div className={cx(styles.frame, className)} data-tilt={tilt || undefined} data-spotlight="" data-fx="view">
       <div className={styles.inner}>{children}</div>
       {overlay}
       {glare && <span className={styles.glare} aria-hidden />}

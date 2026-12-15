@@ -16,6 +16,7 @@ export function SpotlightCard({
   tone = "light",
   tilt = 0,
   lift = true,
+  fx = "view",
   className,
   children,
   ...rest
@@ -25,12 +26,15 @@ export function SpotlightCard({
   /** Max tilt in degrees (0 = off). */
   tilt?: number;
   lift?: boolean;
+  /** Touch screens: "view" = also lights up while centred on screen; "touch" = only while touched. */
+  fx?: "view" | "touch" | false;
   className?: string;
   children: ReactNode;
 } & Record<`data-${string}`, string | undefined>) {
   const props = {
     className: cx(styles.card, styles[tone], lift && styles.lift, tilt > 0 && styles.tilt, href && styles.interactive, className),
     "data-spotlight": "",
+    ...(fx ? { "data-fx": fx } : {}),
     ...(tilt > 0 ? { "data-tilt": String(tilt) } : {}),
     ...rest,
   };

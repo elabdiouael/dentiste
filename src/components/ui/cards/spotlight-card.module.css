@@ -85,15 +85,40 @@
       --card-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .card[data-active] .glow,
+    .card[data-active] .border {
+      opacity: 1;
+    }
+    .lift[data-active] {
+      translate: 0 -6px;
+      --card-shadow: var(--shadow-lift);
+    }
+    .glass.lift[data-active] {
+      --card-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+    }
+  }
 
-  /* Touch: ambient light from the top corner + press feedback */
+  /* Touch: ambient light at rest; when active the glow sits under the finger
+     and a light runs along the top edge of the border. */
   @media (hover: none) {
     .glow {
-      opacity: 0.8;
+      opacity: 0.7;
       background: radial-gradient(320px circle at 85% 0%, var(--spot), transparent 60%);
+    }
+    .card[data-active] .glow {
+      background: radial-gradient(380px circle at var(--mx) var(--my), var(--spot), transparent 60%);
+    }
+    .card[data-active] .border {
+      animation: edge-run 1.6s var(--ease-out-expo) both;
     }
     .interactive:active {
       scale: 0.97;
     }
+  }
+  @keyframes edge-run {
+    from { --mx: -15%; --my: 0%; }
+    to { --mx: 115%; --my: 0%; }
   }
 }

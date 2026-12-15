@@ -23,6 +23,7 @@ export const en: Dictionary = {
     bookNow: "Book an appointment",
     callUs: "Call the clinic",
     learnMore: "Learn more",
+    backToTop: "Back to top",
     seeAll: "See all",
     openNow: "Open now",
     closedNow: "Currently closed",

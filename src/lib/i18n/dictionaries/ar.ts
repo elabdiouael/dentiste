@@ -23,6 +23,7 @@ export const ar: Dictionary = {
     bookNow: "احجز موعداً",
     callUs: "اتصل بالعيادة",
     learnMore: "اعرف المزيد",
+    backToTop: "العودة إلى الأعلى",
     seeAll: "عرض الكل",
     openNow: "مفتوح الآن",
     closedNow: "مغلق حالياً",

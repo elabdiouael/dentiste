@@ -41,4 +41,20 @@
       translate: -1.25rem 0;
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .link[data-active] {
+      color: white;
+    }
+    .link[data-active] .arrow {
+      opacity: 1;
+      translate: 0 0;
+    }
+    .link[data-active] .label {
+      translate: 1.25rem 0;
+    }
+    :global([dir="rtl"]) .link[data-active] .label {
+      translate: -1.25rem 0;
+    }
+  }
 }

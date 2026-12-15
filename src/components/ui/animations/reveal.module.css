@@ -22,7 +22,12 @@
     from { opacity: 0; transform: translateX(calc(var(--reveal-y, 28px) * 1.4)); }
   }
 
+  @keyframes zoom {
+    from { transform: scale(0.94) translateY(calc(var(--reveal-y, 28px) / 2)); }
+  }
+
   .up { --reveal-name: up; }
+  .zoom { --reveal-name: zoom; }
   .fade { --reveal-name: fade; }
   .scale { --reveal-name: scale; }
   .blur { --reveal-name: blur; }

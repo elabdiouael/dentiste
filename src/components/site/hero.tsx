@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CalendarCheck, Phone, ScanLine, Siren } from "lucide-react";
+import { CalendarCheck, Phone, ScanLine, Siren, Sparkles } from "lucide-react";
 import { getOpeningHours, getReviews, getSettings } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { telHref } from "@/lib/utils";
@@ -8,6 +8,7 @@ import { SplitText } from "@/components/ui/animations/split-text";
 import { AuroraBackground } from "@/components/ui/backgrounds/aurora-background";
 import { InteractiveBackground } from "@/components/ui/interactive-background/interactive-background";
 import { Eyebrow } from "@/components/ui/badges/eyebrow";
+import { RotatingBadge } from "@/components/ui/badges/rotating-badge";
 import { Button } from "@/components/ui/buttons/button";
 import { FloatingChip } from "@/components/ui/cards/floating-chip";
 import { ParallaxImage } from "@/components/ui/media/parallax-image";
@@ -76,11 +77,12 @@ export async function Hero({ locale }: { locale: Locale }) {
           </Reveal>
         </div>
 
-        <Reveal now delay={0.2} effect="scale" y={40} className="relative lg:col-span-6">
+        <Reveal now delay={0.1} effect="zoom" y={40} className="relative lg:col-span-6">
           <ParallaxImage tilt={5} className="aspect-[4/3.4] rounded-5xl bg-brand-100 shadow-lift sm:aspect-[4/3.2]" overlay={<div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/50 to-transparent" />}>
             <Image src="/images/team.jpg" alt={t.about.teamCaption} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[50%_30%]" />
           </ParallaxImage>
 
+          <RotatingBadge text={t.hero.eyebrow} icon={<Sparkles />} className="absolute -top-8 start-4 z-10 sm:-top-12 sm:start-8" />
           <FloatingChip icon={<Siren />} label={t.hero.chipB} accent="accent" className="absolute -start-5 bottom-16 hidden sm:flex" />
           <FloatingChip icon={<ScanLine />} label={t.hero.chipC} delay={1.5} className="absolute -end-4 -top-5 hidden sm:flex" />
           <FloatingChip icon={<CalendarCheck />} label={t.hero.chipA} href={`/${locale}/booking`} tone="dark" float={false} className="absolute -bottom-6 end-6" />

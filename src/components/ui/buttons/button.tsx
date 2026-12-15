@@ -45,7 +45,7 @@ export function Button(props: AsLink | AsButton) {
       )}
     </>
   );
-  const mag = magnetic ? { "data-magnetic": "0.25" } : {};
+  const mag = { "data-fx": "touch", ...(magnetic ? { "data-magnetic": "0.25" } : {}) };
 
   if (props.href !== undefined) {
     const { href, external, ...anchor } = rest as Omit<AsLink, keyof Common>;

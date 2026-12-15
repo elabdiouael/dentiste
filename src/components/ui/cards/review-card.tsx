@@ -21,7 +21,7 @@ export function ReviewCard({
   fluid?: boolean;
 }) {
   return (
-    <SpotlightCard className={cx(styles.card, fluid && styles.fluid)}>
+    <SpotlightCard fx={fluid ? "view" : "touch"} className={cx(styles.card, fluid && styles.fluid)}>
       <figure className={styles.figure}>
         <span className={styles.quote} aria-hidden>
           “

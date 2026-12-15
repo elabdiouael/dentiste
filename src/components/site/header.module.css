@@ -40,6 +40,13 @@
       rotate: -2deg;
     }
   }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .logo[data-active] :global(img) {
+      scale: 1.06;
+      rotate: -2deg;
+    }
+  }
 
   .phone {
     place-items: center;
@@ -60,6 +67,18 @@
       color: white;
     }
     .phone:hover :global(svg) {
+      animation: ring 0.8s var(--ease-out-expo);
+    }
+  }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .phone[data-active] {
+      border-radius: 0.8rem;
+      background: var(--color-brand-500);
+      border-color: var(--color-brand-500);
+      color: white;
+    }
+    .phone[data-active] :global(svg) {
       animation: ring 0.8s var(--ease-out-expo);
     }
   }
@@ -119,6 +138,20 @@
       rotate: 45deg;
     }
     :global([dir="rtl"]) .book:hover .bookArrow {
+      rotate: -45deg;
+    }
+  }
+  /* touch: same look while touched / centred on screen (see animations/touch-effects.tsx) */
+  @media (hover: none) {
+    .book[data-active]::before {
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: 100%;
+    }
+    .book[data-active] .bookArrow {
+      rotate: 45deg;
+    }
+    :global([dir="rtl"]) .book[data-active] .bookArrow {
       rotate: -45deg;
     }
   }

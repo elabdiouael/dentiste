@@ -57,7 +57,7 @@ export function Header({ locale, nav, phone, announcement }: { locale: Locale; n
             (scrolled || open) && styles.scrolled,
           )}
         >
-          <Link href={`/${locale}`} className={cx(styles.logo, "relative flex shrink-0 items-center ps-2")} aria-label="Accueil">
+          <Link href={`/${locale}`} className={cx(styles.logo, "relative flex shrink-0 items-center ps-2")} aria-label="Accueil" data-fx="touch">
             <Image
               src="/images/logo.png"
               alt="Dr. Akram Lefrarni — Cabinet dentaire spécialisé"
@@ -84,6 +84,7 @@ export function Header({ locale, nav, phone, announcement }: { locale: Locale; n
               className={cx(styles.phone, "hidden md:grid")}
               aria-label={nav.call}
               data-magnetic="0.4"
+              data-fx="touch"
             >
               <Phone className="size-4" />
             </a>
@@ -91,6 +92,7 @@ export function Header({ locale, nav, phone, announcement }: { locale: Locale; n
               href={`/${locale}/booking`}
               className={cx(styles.book, "hidden sm:inline-flex")}
               data-magnetic="0.25"
+              data-fx="touch"
             >
               <span className={styles.bookLabel}>{nav.book}</span>
               <span className={styles.bookArrow}>

@@ -21,6 +21,7 @@ export const fr = {
     bookNow: "Prendre rendez-vous",
     callUs: "Appeler le cabinet",
     learnMore: "En savoir plus",
+    backToTop: "Haut de page",
     seeAll: "Tout voir",
     openNow: "Ouvert maintenant",
     closedNow: "Fermé actuellement",

@@ -52,23 +52,27 @@
     right: auto;
   }
 
-  /* Touch screens: no cursor, so the light wanders on its own. */
-  @keyframes wander {
-    0% { --mx: 15%; --my: 20%; }
-    25% { --mx: 80%; --my: 35%; }
-    50% { --mx: 60%; --my: 75%; }
-    75% { --mx: 20%; --my: 60%; }
-    100% { --mx: 15%; --my: 20%; }
+  /* Touch screens: no cursor. The lit dots sit where the finger last touched
+     (touch-effects.tsx writes --mx/--my); the glow roams on its own using
+     `translate` only, which runs on the GPU compositor (no per-frame style work). */
+  @keyframes roam {
+    0%, 100% { translate: -30% -20%; }
+    33% { translate: 70% 10%; }
+    66% { translate: 10% 80%; }
   }
-  @media (hover: none), (pointer: coarse) {
+  @media (hover: none) {
     .root {
-      --radius: 180px;
+      --radius: 170px;
       --size: 22px;
-      animation: wander 14s ease-in-out infinite;
+    }
+    .glow {
+      width: 24rem;
+      translate: -30% -20%;
+      animation: roam 16s ease-in-out infinite;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .root {
+  @media (hover: none) and (prefers-reduced-motion: reduce) {
+    .glow {
       animation: none;
     }
   }

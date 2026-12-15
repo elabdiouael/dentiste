@@ -12,6 +12,9 @@ import { JsonLd } from "@/components/site/json-ld";
 import { siteUrl } from "@/lib/seo";
 import { PointerEffects } from "@/components/ui/animations/pointer-effects";
 import { CursorFollower } from "@/components/ui/cursor/cursor-follower";
+import { TouchEffects } from "@/components/ui/animations/touch-effects";
+import { ScrollProgress } from "@/components/ui/animations/scroll-progress";
+import { BackToTop } from "@/components/ui/buttons/back-to-top";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -73,7 +76,10 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
         <Footer locale={lang} />
         <MobileCta locale={lang} phone={settings.phone} labels={{ call: t.nav.call, book: t.nav.book }} />
         <JsonLd locale={lang} />
+        <ScrollProgress />
+        <BackToTop label={t.common.backToTop} />
         <PointerEffects />
+        <TouchEffects />
         <CursorFollower />
       </body>
     </html>

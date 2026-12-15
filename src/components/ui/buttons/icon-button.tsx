@@ -29,6 +29,7 @@ export function IconButton({
       className={cn(styles.btn, styles[tone], className)}
       style={brand ? ({ "--brand": brand } as React.CSSProperties) : undefined}
       data-magnetic="0.4"
+      data-fx="touch"
       {...rest}
     >
       <span className={styles.icon}>{children}</span>

@@ -6,7 +6,7 @@ import styles from "./mini-service-card.module.css";
 /** Compact service link (“other services”). Hover: dark fill sweeps in, icon spins, arrow shoots out and back. */
 export function MiniServiceCard({ href, icon, title }: { href: string; icon: string; title: string }) {
   return (
-    <Link href={href} className={styles.card}>
+    <Link href={href} className={styles.card} data-fx="view">
       <span className={styles.icon}>
         <ServiceIcon name={icon} />
       </span>
